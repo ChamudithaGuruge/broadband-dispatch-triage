@@ -78,7 +78,7 @@ def triage(ticket: dict, settings: Settings) -> dict:
 
     if result["ml"]:
         try:
-            result["note"], result["redacted"] = generated_note(ticket, features, result["decision"], settings)
+            result["note"] = generated_note(ticket, features, result["decision"], settings, result["redacted"])
             result["note_source"] = "foundation_model"
         except DependencyError as error:
             result["fallback_reason"] = f"foundation model unavailable: {error}"
@@ -94,17 +94,28 @@ def triage(ticket: dict, settings: Settings) -> dict:
     return result
 
 
-def generated_note(ticket: dict, features: dict, decision: str, settings: Settings) -> tuple[dict, dict]:
+def generated_note(ticket: dict, features: dict, decision: str, settings: Settings, counts: dict) -> dict:
     customer = {k: ticket.get(k) for k in PERSONAL}
-    notes, counts = redact(ticket["notes"], customer)
+    notes, found = redact(ticket["notes"], customer)
+    counts.update(found)  # recorded even if the note is rejected later
     if find_personal_data(notes, customer):  # fail closed
         raise UnsafeOutput("personal data left after redaction, nothing was sent")
     facts = json.dumps({"decision": decision, "region": ticket.get("region"), "measurements": features,
                         "agent_notes": notes}, indent=1)
     log.debug("text sent to the foundation model:\n%s", facts)
     screen(settings.guard, settings.guard_model, "input", notes)
-    raw = write_note(settings.writer, settings.writer_model, facts)
-    note = parse_note(raw, decision, facts)
-    check_safe(note, find_personal_data(all_text(note), customer))
+
+    problem = None
+    for attempt in range(2):  # a badly formatted answer gets one more try; an unsafe one does not
+        raw = write_note(settings.writer, settings.writer_model, facts, problem)
+        log.debug("answer %d from the foundation model:\n%s", attempt + 1, redact(raw, customer)[0])
+        check_safe(raw, find_personal_data(raw, customer))
+        try:
+            note = parse_note(raw, decision, facts)
+            break
+        except InvalidOutput as error:
+            problem = str(error)
+            if attempt == 1:
+                raise
     screen(settings.guard, settings.guard_model, "output", all_text(note))
-    return note, counts
+    return note

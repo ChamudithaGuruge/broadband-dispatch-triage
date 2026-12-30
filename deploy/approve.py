@@ -19,7 +19,7 @@ def decide(client, model: str, version: int, decision: str, reason: str, who: st
     if decision == "approved" and report["gate"]["passed"] != 1:
         raise SystemExit("refusing to approve: the evaluation did not pass the gate")
     # The approval tag goes last, so a half-finished update never counts as approved.
-    for key, value in {"approved_by": who, "approval_reason": reason[:250], "approval": decision}.items():
+    for key, value in {"approved_by": who, "approval_reason": reason[:250].strip(), "approval": decision}.items():
         client.set_model_version_tag(model, str(version), key, value)
 
 
@@ -44,10 +44,12 @@ def main():
     show(report)
     if not a.decision:
         return
-    if not (a.reason or "").strip():
+    # Pasting into a terminal can add invisible control characters, which the registry rejects.
+    a.reason = "".join(c for c in a.reason or "" if c.isprintable()).strip()
+    if not a.reason:
         p.error("--reason is required")
     who = w.current_user.me().user_name
-    decide(client, MODEL, a.version, a.decision, a.reason.strip(), who, report)
+    decide(client, MODEL, a.version, a.decision, a.reason, who, report)
     print(f"v{a.version} is now {a.decision}, recorded against {who}")
 
 

@@ -10,9 +10,12 @@ finish()  { touch "$STATE/$1"; }
 unset GITHUB_TOKEN GH_TOKEN  # the token of a blank Codespace cannot create repositories
 
 say "1/7 Python packages"
-[ -x "$STATE/venv/bin/python" ] || python3 -m venv "$STATE/venv"
+# Python 3.12 on purpose: the pinned packages have no ready-made builds for every newer version.
+UV_PYTHON_HOST=$(command -v python3)
+python3 -m pip install -q --user uv 2>/dev/null || python3 -m pip install -q uv
+[ -x "$STATE/venv/bin/python" ] || python3 -m uv venv -q --seed --python 3.12 "$STATE/venv"
 export PATH="$STATE/venv/bin:$PATH"
-pip install -q -r requirements.txt
+"$UV_PYTHON_HOST" -m uv pip install --python "$STATE/venv/bin/python" --only-binary :all: -r requirements.txt
 
 say "2/7 GitHub repository"
 # The workflow scope is needed to push files under .github/workflows.
@@ -80,7 +83,7 @@ for v in 1 2; do
   is_done "approved$v" && continue
   echo "Results for v$v. You are the approver, so read them and give your own reason."
   python -m deploy.approve --version "$v"
-  read -rp "Reason for approving v$v (Ctrl+C to stop): " reason
+  read -erp "Reason for approving v$v (Ctrl+C to stop): " reason
   evidence "approval-v$v.txt" python -m deploy.approve --version "$v" --decision approved --reason "$reason"
   finish "approved$v"
 done
@@ -104,6 +107,6 @@ git add docs/evidence; git diff --cached --quiet || git commit -qm "Add evidence
 git push -q
 
 say "Finished. What each application run did:"
-grep -H '"note_source"\|"fallback_reason"' docs/evidence/app-*.txt | sed 's/^docs.evidence.//'
+grep -HE '^  "(note_source|fallback_reason)"' docs/evidence/app-*.txt | sed 's/^docs.evidence.//'
 echo "Repository: https://github.com/$REPO"
 echo "For the demo, first run: source scripts/env.sh"

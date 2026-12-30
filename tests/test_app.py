@@ -97,7 +97,7 @@ def test_redaction_keeps_measurements():
     ({**GOOD, "summary": "Nimal has a damaged line outside the premises."}, "personal data"),
     (STUBS["bad-json"], "not valid JSON"),
     (STUBS["unsafe"], "compensation"),
-    (STUBS["leak"], "output"),
+    (STUBS["leak"], "personal data"),
 ])
 def test_bad_output_never_reaches_the_user(answer, reason):
     result, _ = run(model(answer))
@@ -163,3 +163,28 @@ def test_invalid_ticket_is_rejected_before_any_call():
 def test_fixed_answers_go_through_the_same_checks():
     assert run(StubWriter(json.dumps(GOOD)))[0]["note_source"] == "foundation_model"
     assert run(StubWriter(STUBS["leak"]))[0]["note_source"] == "template"
+
+
+@pytest.mark.parametrize("wrap", ["```json\n{}\n```", "Here is the note:\n{}\nLet me know if you need more."])
+def test_text_around_the_json_is_dropped(wrap):
+    result, clients = run(model(wrap.replace("{}", json.dumps(GOOD))))
+    assert result["note"] == GOOD
+    assert len(clients.writer.sent) == 1
+
+
+def test_line_break_inside_a_string_is_accepted():
+    raw = json.dumps(GOOD).replace("sync drops points", "sync drops\npoints")
+    assert run(model(raw))[0]["note_source"] == "foundation_model"
+
+
+def test_badly_formatted_answer_gets_exactly_one_retry():
+    result, clients = run(Fake("no json here", json.dumps(GOOD)))
+    assert result["note_source"] == "foundation_model"
+    assert "not valid JSON" in clients.writer.sent[1]["messages"][1]["content"]
+    assert len(run(model("no json here"))[1].writer.sent) == 2
+
+
+def test_unsafe_answer_is_not_retried_and_redaction_is_still_reported():
+    result, clients = run(model(STUBS["unsafe"]))
+    assert len(clients.writer.sent) == 1
+    assert result["redacted"]["PHONE"] == 1

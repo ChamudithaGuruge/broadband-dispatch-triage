@@ -141,3 +141,14 @@ def test_job_registers_only_behind_the_gate():
     # The notebook reads exactly the values that the job provides.
     given = {p.name for p in job["parameters"]} | set(tasks["train"]["notebook_task"]["base_parameters"])
     assert given == {"step", "code", "source", "run", "experiment", "model_name", "git_sha"}
+
+
+def test_invisible_characters_in_the_reason_are_removed(client, pipeline, monkeypatch):
+    from deploy import approve
+    me = SimpleNamespace(me=lambda: SimpleNamespace(user_name="tester"))
+    monkeypatch.setattr(approve, "registry", lambda: client)
+    monkeypatch.setattr(approve, "workspace", lambda: SimpleNamespace(current_user=me))
+    monkeypatch.setattr(approve, "evaluation_report", lambda *_: pipeline.report)
+    monkeypatch.setattr("sys.argv", ["approve", "--version", "1", "--decision", "approved", "--reason", "\x16Good recall. "])
+    approve.main()
+    assert client.get_model_version(MODEL, "1").tags["approval_reason"] == "Good recall."

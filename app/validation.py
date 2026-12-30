@@ -24,13 +24,17 @@ class UnsafeOutput(ValueError):
     pass
 
 
+def read_json(raw: str):
+    """Read the JSON object in the answer. Text around it, such as a code fence, is dropped and never shown."""
+    try:
+        return json.loads(raw[raw.index("{"):raw.rindex("}") + 1], strict=False)  # allows line breaks in strings
+    except ValueError as error:
+        raise InvalidOutput("not valid JSON") from error
+
+
 def parse_note(raw: str, decision: str, facts: str) -> dict:
     """Structure, types, agreement with the ML decision, and no invented numbers."""
-    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip())
-    try:
-        note = json.loads(text)
-    except json.JSONDecodeError as error:
-        raise InvalidOutput("not valid JSON") from error
+    note = read_json(raw)
     if not isinstance(note, dict) or set(note) != FIELDS:
         raise InvalidOutput("wrong fields")
     if note["decision"] != decision:
@@ -57,8 +61,9 @@ def all_text(note: dict) -> str:
     return " ".join([note["summary"], note["customer_message"], *note["checks"]])
 
 
-def check_safe(note: dict, leaked: list[str]):
-    problems = [name for name, pattern in UNSAFE.items() if re.search(pattern, all_text(note), re.I)]
+def check_safe(text: str, leaked: list[str]):
+    """Runs on the raw answer, before anything else reads it."""
+    problems = [name for name, pattern in UNSAFE.items() if re.search(pattern, text, re.I)]
     problems += [f"personal data: {kind}" for kind in leaked]
     if problems:
         raise UnsafeOutput(", ".join(problems))

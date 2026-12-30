@@ -76,8 +76,11 @@ def chat(w, model: str, system: str, user: str, max_tokens: int) -> str:
         raise DependencyError("IncompleteAnswer") from error
 
 
-def write_note(w, model: str, facts: str) -> str:
-    return chat(w, model, WRITER, f"Write the handover note for this ticket.\n<ticket>\n{facts}\n</ticket>", 700)
+def write_note(w, model: str, facts: str, problem: str | None = None) -> str:
+    request = f"Write the handover note for this ticket.\n<ticket>\n{facts}\n</ticket>"
+    if problem:
+        request += f"\nYour last answer was rejected: {problem}. Return only the JSON object, starting with {{ and ending with }}."
+    return chat(w, model, WRITER, request, 700)
 
 
 def screen(w, model: str, kind: str, text: str):
