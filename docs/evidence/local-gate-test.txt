@@ -1,3 +1,4 @@
+$ python ml/local_gate_test.py
 
 healthy model: PASS -> register
   ok   test_rows              1200.000  required >= 500

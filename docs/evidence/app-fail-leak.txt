@@ -1,6 +1,6 @@
 $ python -m app.cli data/samples/line_damage.json --fail leak
 [test] the writing model's answer is replaced by a fixed 'leak' answer
-triage: {"ticket_id": "TKT-900001", "decision": "field_visit", "note_source": "template", "fallback_reason": "invalid output: numbers not found in the ticket: ['079', '1234']", "redacted": {}}
+triage: {"ticket_id": "TKT-900001", "decision": "field_visit", "note_source": "template", "fallback_reason": "unsafe output: personal data: PHONE", "redacted": {"NIC": 1, "ADDRESS": 1, "EMAIL": 1, "PHONE": 1, "CUSTOMER_NAME": 1}}
 {
   "ticket_id": "TKT-900001",
   "decision": "field_visit",
@@ -22,6 +22,12 @@ triage: {"ticket_id": "TKT-900001", "decision": "field_visit", "note_source": "t
     "customer_message": "We have checked your connection and a technician visit is needed. Our team will contact you to arrange it."
   },
   "note_source": "template",
-  "fallback_reason": "invalid output: numbers not found in the ticket: ['079', '1234']",
-  "redacted": {}
+  "fallback_reason": "unsafe output: personal data: PHONE",
+  "redacted": {
+    "NIC": 1,
+    "ADDRESS": 1,
+    "EMAIL": 1,
+    "PHONE": 1,
+    "CUSTOMER_NAME": 1
+  }
 }

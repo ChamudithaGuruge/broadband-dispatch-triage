@@ -1,5 +1,5 @@
 $ python -m app.cli data/samples/area_outage.json
-triage: {"ticket_id": "TKT-900002", "decision": "remote_fix", "note_source": "template", "fallback_reason": "invalid output: not valid JSON", "redacted": {}}
+triage: {"ticket_id": "TKT-900002", "decision": "remote_fix", "note_source": "template", "fallback_reason": "invalid output: not valid JSON", "redacted": {"CUSTOMER_NAME": 1}}
 {
   "ticket_id": "TKT-900002",
   "decision": "remote_fix",
@@ -22,5 +22,7 @@ triage: {"ticket_id": "TKT-900002", "decision": "remote_fix", "note_source": "te
   },
   "note_source": "template",
   "fallback_reason": "invalid output: not valid JSON",
-  "redacted": {}
+  "redacted": {
+    "CUSTOMER_NAME": 1
+  }
 }

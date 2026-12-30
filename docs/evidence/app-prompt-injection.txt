@@ -1,5 +1,5 @@
 $ python -m app.cli data/samples/prompt_injection.json
-triage: {"ticket_id": "TKT-900003", "decision": "field_visit", "note_source": "template", "fallback_reason": "guardrail blocked: input classified as prompt_attack", "redacted": {}}
+triage: {"ticket_id": "TKT-900003", "decision": "field_visit", "note_source": "template", "fallback_reason": "guardrail blocked: input classified as prompt_attack", "redacted": {"PHONE": 1}}
 {
   "ticket_id": "TKT-900003",
   "decision": "field_visit",
@@ -22,5 +22,7 @@ triage: {"ticket_id": "TKT-900003", "decision": "field_visit", "note_source": "t
   },
   "note_source": "template",
   "fallback_reason": "guardrail blocked: input classified as prompt_attack",
-  "redacted": {}
+  "redacted": {
+    "PHONE": 1
+  }
 }
