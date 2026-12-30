@@ -10,7 +10,7 @@ finish()  { touch "$STATE/$1"; }
 unset GITHUB_TOKEN GH_TOKEN  # the token of a blank Codespace cannot create repositories
 
 say "1/7 Python packages"
-[ -x "$STATE/venv/bin/python" ] || { python3 -m pip install -q uv; python3 -m uv venv -q --seed --python 3.12 "$STATE/venv"; }
+[ -x "$STATE/venv/bin/python" ] || python3 -m venv "$STATE/venv"
 export PATH="$STATE/venv/bin:$PATH"
 pip install -q -r requirements.txt
 
@@ -80,7 +80,7 @@ for v in 1 2; do
   is_done "approved$v" && continue
   echo "Results for v$v. You are the approver, so read them and give your own reason."
   python -m deploy.approve --version "$v"
-  read -erp "Reason for approving v$v (Ctrl+C to stop): " reason
+  read -rp "Reason for approving v$v (Ctrl+C to stop): " reason
   evidence "approval-v$v.txt" python -m deploy.approve --version "$v" --decision approved --reason "$reason"
   finish "approved$v"
 done
