@@ -80,7 +80,7 @@ for v in 1 2; do
   is_done "approved$v" && continue
   echo "Results for v$v. You are the approver, so read them and give your own reason."
   python -m deploy.approve --version "$v"
-  read -rp "Reason for approving v$v (Ctrl+C to stop): " reason
+  read -erp "Reason for approving v$v (Ctrl+C to stop): " reason
   evidence "approval-v$v.txt" python -m deploy.approve --version "$v" --decision approved --reason "$reason"
   finish "approved$v"
 done

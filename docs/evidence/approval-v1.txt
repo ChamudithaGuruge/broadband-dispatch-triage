@@ -1,0 +1,32 @@
+$ python -m deploy.approve --version 1 --decision approved --reason ]11;rgb:fafa/fafa/fdfd\[8;1RRecall 0.89 is above the 0.85 limit, precision is 0.95, and no region falls below 0.88. Missed visits are still about 11%, so this needs monitoring.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspaces/codespaces-blank/broadband-dispatch-triage/deploy/approve.py", line 55, in <module>
+    main()
+  File "/workspaces/codespaces-blank/broadband-dispatch-triage/deploy/approve.py", line 50, in main
+    decide(client, MODEL, a.version, a.decision, a.reason.strip(), who, report)
+  File "/workspaces/codespaces-blank/broadband-dispatch-triage/deploy/approve.py", line 23, in decide
+    client.set_model_version_tag(model, str(version), key, value)
+  File "/home/codespace/.dispatch-triage/venv/lib/python3.12/site-packages/mlflow/tracking/client.py", line 5508, in set_model_version_tag
+    self._get_registry_client().set_model_version_tag(name, version, key, value)
+  File "/home/codespace/.dispatch-triage/venv/lib/python3.12/site-packages/mlflow/tracking/_model_registry/client.py", line 424, in set_model_version_tag
+    self.store.set_model_version_tag(name, version, ModelVersionTag(key, str(value)))
+  File "/home/codespace/.dispatch-triage/venv/lib/python3.12/site-packages/mlflow/store/_unity_catalog/registry/rest_store.py", line 1351, in set_model_version_tag
+    self._call_endpoint(SetModelVersionTagRequest, req_body)
+  File "/home/codespace/.dispatch-triage/venv/lib/python3.12/site-packages/mlflow/store/model_registry/base_rest_store.py", line 42, in _call_endpoint
+    return call_endpoint(
+           ^^^^^^^^^^^^^^
+  File "/home/codespace/.dispatch-triage/venv/lib/python3.12/site-packages/mlflow/utils/rest_utils.py", line 765, in call_endpoint
+    response = verify_rest_response(
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/codespace/.dispatch-triage/venv/lib/python3.12/site-packages/mlflow/utils/rest_utils.py", line 467, in verify_rest_response
+    raise RestException(json.loads(response.text))
+mlflow.exceptions.RestException: INVALID_PARAMETER_VALUE: requirement failed: Tag value ]11;rgb:fafa/fafa/fdfd\[8;1RRecall 0.89 is above the 0.85 limit, precision is 0.95, and no region falls below 0.88. Missed visits are still about 11%, so this needs monitoring. cannot contain leading or trailing whitespace
+ok   test_rows              1200.000  required >= 500
+ok   recall                 0.894  required >= 0.85
+ok   precision              0.945  required >= 0.6
+ok   roc_auc                0.948  required >= 0.85
+ok   brier                  0.044  required <= 0.15
+ok   cost_saving_vs_rule    0.682  required >= 0.1
+ok   worst_region_recall    0.887  required >= 0.75

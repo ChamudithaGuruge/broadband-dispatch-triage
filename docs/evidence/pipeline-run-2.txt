@@ -1,0 +1,91 @@
+Run: https://github.com/ChamudithaGuruge/broadband-dispatch-triage/actions/runs/52690237069
+job 447053170822377, run 939966375275968, commit 5f03f9e761b9
+block     EXCLUDED
+train     SUCCESS
+  {
+    "model_uri": "models:/m-a837563787394942864614a40b547c48",
+    "mlflow_run": "ac959ab27ab545b697bccf91fafd3830",
+    "threshold": 0.34
+  }
+prepare   SUCCESS
+  {
+    "train": 3600,
+    "validation": 1200,
+    "test": 1200
+  }
+register  SUCCESS
+  {
+    "model": "workspace.dispatch.field_visit_classifier",
+    "version": 2,
+    "approval": "pending"
+  }
+gate      SUCCESS
+  gate_passed == 1 -> true
+evaluate  SUCCESS
+  {
+    "metrics": {
+      "test_rows": 1200,
+      "recall": 0.8939828080229226,
+      "precision": 0.9454545454545454,
+      "roc_auc": 0.9481883777386457,
+      "brier": 0.04428264439166667,
+      "model_cost_per_ticket": 0.16916666666666666,
+      "rule_cost_per_ticket": 0.5325,
+      "cost_saving_vs_rule": 0.6823161189358373,
+      "worst_region_recall": 0.8873239436619719
+    },
+    "recall_by_region": {
+      "Colombo": 0.891156462585034,
+      "Galle": 0.8873239436619719,
+      "Jaffna": 0.9038461538461539,
+      "Kandy": 0.8987341772151899
+    },
+    "gate": {
+      "passed": 1,
+      "checks": [
+        {
+          "metric": "test_rows",
+          "value": 1200,
+          "rule": ">= 500",
+          "passed": true
+        },
+        {
+          "metric": "recall",
+          "value": 0.8939828080229226,
+          "rule": ">= 0.85",
+          "passed": true
+        },
+        {
+          "metric": "precision",
+          "value": 0.9454545454545454,
+          "rule": ">= 0.6",
+          "passed": true
+        },
+        {
+          "metric": "roc_auc",
+          "value": 0.9481883777386457,
+          "rule": ">= 0.85",
+          "passed": true
+        },
+        {
+          "metric": "brier",
+          "value": 0.04428264439166667,
+          "rule": "<= 0.15",
+          "passed": true
+        },
+        {
+          "metric": "cost_saving_vs_rule",
+          "value": 0.6823161189358373,
+          "rule": ">= 0.1",
+          "passed": true
+        },
+        {
+          "metric": "worst_region_recall",
+          "value": 0.8873239436619719,
+          "rule": ">= 0.75",
+          "passed": true
+        }
+      ]
+    }
+  }
+pipeline SUCCESS
