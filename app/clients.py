@@ -14,6 +14,8 @@ Return only a JSON object, without a code fence, with exactly these fields:
 "summary": two or three sentences for the technical team, 500 characters at most.
 "checks": a list of one to four short strings, each one check to do next. Do not number them.
 "customer_message": one or two polite sentences for the customer, 300 characters at most.
+The answer must have exactly this shape. "checks" is a list in square brackets, even with one item:
+{"decision": "...", "likely_fault": "...", "summary": "...", "checks": ["...", "..."], "customer_message": "..."}
 Rules: use only numbers that appear in the ticket. Do not promise times, refunds or credits. Do not ask for passwords.
 Do not name any person. Mention a visit to the customer only if the decision is field_visit.
 Placeholders such as [PHONE] are removed personal data. Do not repeat them."""
@@ -79,7 +81,7 @@ def chat(w, model: str, system: str, user: str, max_tokens: int) -> str:
 def write_note(w, model: str, facts: str, problem: str | None = None) -> str:
     request = f"Write the handover note for this ticket.\n<ticket>\n{facts}\n</ticket>"
     if problem:
-        request += f"\nYour last answer was rejected: {problem}. Return only the JSON object, starting with {{ and ending with }}."
+        request += f"\nYour last answer was rejected: {problem}. Return only the JSON object in the exact shape shown, with checks in square brackets."
     return chat(w, model, WRITER, request, 700)
 
 
