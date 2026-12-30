@@ -80,4 +80,4 @@ Then revoke the token in Databricks and delete the two GitHub secrets.
 
 - No workshop code is included. Libraries: databricks-sdk, MLflow, pandas, scikit-learn, pytest.
 - The code and documents were drafted with an AI assistant (Claude, Anthropic).
-- TODO before submission: describe your own contributions and changes here.
+- My work: I set up the Databricks workspace and the GitHub repository, ran the training pipeline, and reviewed and approved both model versions with recorded reasons. I ran the deployments and the rollback, and tested the application against the live foundation model. That test showed the output checks rejecting badly formatted answers, after which the prompt was corrected.

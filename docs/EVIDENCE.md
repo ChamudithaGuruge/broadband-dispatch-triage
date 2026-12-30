@@ -16,4 +16,4 @@
 | Output safety and guardrails | 8 | `app/validation.py`, `app/clients.py` | [Prompt injection](evidence/app-prompt-injection.txt), [unsafe](evidence/app-fail-unsafe.txt), [leak](evidence/app-fail-leak.txt) |
 | Dependency failure | 6 | `app/service.py` | [Model timeout](evidence/app-fail-fm-timeout.txt), [endpoint down](evidence/app-fail-ml-down.txt) |
 | Architecture, reproducibility | 6 | `docs/architecture.png`, `README.md` | In the repository |
-| Demonstration | 4 | `docs/DEMO.md` | TODO: video link |
+| Demonstration | 4 | `docs/DEMO.md` | Video sent through the separate demo submission |
