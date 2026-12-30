@@ -17,22 +17,8 @@ triage: text sent to the foundation model:
  "agent_notes": "[CUSTOMER_NAME] says the internet went off after a tree branch fell on the cable outside [ADDRESS]. Red light is on. Call him on [PHONE] or email [EMAIL]. NIC [NIC] checked. Remote reset did not help."
 }
 triage: answer 1 from the foundation model:
-{
-"decision": "field_visit",
-"likely_fault": "line_damage",
-"summary": "Customer reports internet went off after a tree branch fell on the cable outside. Remote reset did not help and modem is offline. High packet loss and sync drops.",
-"checks": "check fibre connection", "check for physical damage", "check signal levels",
-"customer_message": "A technician will visit to investigate the issue with your internet connection. We will check the fibre connection and ensure it is working properly."
-}
-triage: answer 2 from the foundation model:
-{
-"decision": "field_visit",
-"likely_fault": "line_damage",
-"summary": "Customer reports internet went off after a tree branch fell on the cable outside. Red light is on and remote reset did not help. Fibre access tech.",
-"checks": "check fibre connection", "check for physical damage", "check modem status",
-"customer_message": "A technician will visit to investigate the issue with your internet connection. We will be in touch soon."
-}
-triage: {"ticket_id": "TKT-900001", "decision": "field_visit", "note_source": "template", "fallback_reason": "invalid output: not valid JSON", "redacted": {"NIC": 1, "ADDRESS": 1, "EMAIL": 1, "PHONE": 1, "CUSTOMER_NAME": 1}}
+{"decision": "field_visit", "likely_fault": "line_damage", "summary": "Customer reports internet stopped working after a tree branch fell on the cable outside, red light is on, and remote reset was unsuccessful. Signal margin is low at 0.8 dB and packet loss is high at 13.5%. Multiple sync drops have occurred.", "checks": ["check for physical damage to the cable", "verify fibre connection"], "customer_message": "A technician will visit to investigate and resolve the issue with your internet connection."}
+triage: {"ticket_id": "TKT-900001", "decision": "field_visit", "note_source": "foundation_model", "fallback_reason": null, "redacted": {"NIC": 1, "ADDRESS": 1, "EMAIL": 1, "PHONE": 1, "CUSTOMER_NAME": 1}}
 {
   "ticket_id": "TKT-900001",
   "decision": "field_visit",
@@ -44,17 +30,16 @@ triage: {"ticket_id": "TKT-900001", "decision": "field_visit", "note_source": "t
   },
   "note": {
     "decision": "field_visit",
-    "likely_fault": "unclear",
-    "summary": "The model recommends a field visit. Review the line measurements before assigning a crew.",
+    "likely_fault": "line_damage",
+    "summary": "Customer reports internet stopped working after a tree branch fell on the cable outside, red light is on, and remote reset was unsuccessful. Signal margin is low at 0.8 dB and packet loss is high at 13.5%. Multiple sync drops have occurred.",
     "checks": [
-      "Confirm the customer is available",
-      "Test the line from the cabinet to the premises",
-      "Inspect the modem and cabling"
+      "check for physical damage to the cable",
+      "verify fibre connection"
     ],
-    "customer_message": "We have checked your connection and a technician visit is needed. Our team will contact you to arrange it."
+    "customer_message": "A technician will visit to investigate and resolve the issue with your internet connection."
   },
-  "note_source": "template",
-  "fallback_reason": "invalid output: not valid JSON",
+  "note_source": "foundation_model",
+  "fallback_reason": null,
   "redacted": {
     "NIC": 1,
     "ADDRESS": 1,

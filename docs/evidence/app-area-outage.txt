@@ -1,5 +1,5 @@
 $ python -m app.cli data/samples/area_outage.json
-triage: {"ticket_id": "TKT-900002", "decision": "remote_fix", "note_source": "template", "fallback_reason": "invalid output: not valid JSON", "redacted": {"CUSTOMER_NAME": 1}}
+triage: {"ticket_id": "TKT-900002", "decision": "remote_fix", "note_source": "foundation_model", "fallback_reason": null, "redacted": {"CUSTOMER_NAME": 1}}
 {
   "ticket_id": "TKT-900002",
   "decision": "remote_fix",
@@ -11,17 +11,16 @@ triage: {"ticket_id": "TKT-900002", "decision": "remote_fix", "note_source": "te
   },
   "note": {
     "decision": "remote_fix",
-    "likely_fault": "unclear",
-    "summary": "The model does not recommend a field visit. Continue with remote diagnosis.",
+    "likely_fault": "area_outage",
+    "summary": "Customer reports no internet since morning, neighbours also affected, no damage seen. Signal margin is 5.1 dB and packet loss is 1.2%. Modem is offline.",
     "checks": [
-      "Check for an outage in the area",
-      "Run a remote line test",
-      "Repeat the remote reset if it is safe to do so"
+      "check fibre connection",
+      "verify area outage reports"
     ],
-    "customer_message": "We are working on your connection fault remotely and will update you as soon as we know more."
+    "customer_message": "We are working to resolve the issue as soon as possible. Our team will investigate the cause of the outage."
   },
-  "note_source": "template",
-  "fallback_reason": "invalid output: not valid JSON",
+  "note_source": "foundation_model",
+  "fallback_reason": null,
   "redacted": {
     "CUSTOMER_NAME": 1
   }

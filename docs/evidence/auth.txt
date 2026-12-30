@@ -1,3 +1,3 @@
 $ python scripts/verify_auth.py
-without a token -> HTTP 401 {"error_code":401,"message":"Credential was not sent or was of an unsupported type for this API. [ReqId: 20c6eec2-fe79-4880-b8ce-15da35dea880]"}
+without a token -> HTTP 401 {"error_code":401,"message":"Credential was not sent or was of an unsupported type for this API. [ReqId: 3f8af1df-5735-4b56-8fd9-92722149a793]"}
 with a token    -> HTTP 200 {"predictions": [{"field_visit_probability": 0.9802, "threshold": 0.34, "decision": "field_visit"}]} served by v2
