@@ -1,0 +1,18 @@
+
+healthy model: PASS -> register
+  ok   test_rows              1200.000  required >= 500
+  ok   recall                 0.894  required >= 0.85
+  ok   precision              0.945  required >= 0.6
+  ok   roc_auc                0.948  required >= 0.85
+  ok   brier                  0.044  required <= 0.15
+  ok   cost_saving_vs_rule    0.682  required >= 0.1
+  ok   worst_region_recall    0.887  required >= 0.75
+
+broken model (shuffled labels): FAIL -> blocked, nothing is registered
+  ok   test_rows              1200.000  required >= 500
+  ok   recall                 0.968  required >= 0.85
+  FAIL precision              0.291  required >= 0.6
+  FAIL roc_auc                0.594  required >= 0.85
+  FAIL brier                  0.203  required <= 0.15
+  FAIL cost_saving_vs_rule    -0.376  required >= 0.1
+  ok   worst_region_recall    0.952  required >= 0.75

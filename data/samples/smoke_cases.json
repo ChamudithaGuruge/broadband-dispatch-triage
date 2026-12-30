@@ -1,0 +1,4 @@
+[
+  {"name": "damaged line", "expected": "field_visit", "features": {"signal_margin_db": 0.5, "loss_of_signal_alarm": 1, "modem_online": 0, "packet_loss_pct": 14.0, "sync_drops_7d": 10, "repeat_calls_30d": 2, "neighbours_affected_pct": 2.0, "remote_reset_done": 1, "access_tech": "fibre"}},
+  {"name": "area outage", "expected": "remote_fix", "features": {"signal_margin_db": 5.0, "loss_of_signal_alarm": 1, "modem_online": 0, "packet_loss_pct": 1.5, "sync_drops_7d": 1, "repeat_calls_30d": 0, "neighbours_affected_pct": 70.0, "remote_reset_done": 0, "access_tech": "fibre"}}
+]

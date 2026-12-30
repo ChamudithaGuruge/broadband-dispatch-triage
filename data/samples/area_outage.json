@@ -1,0 +1,21 @@
+{
+  "ticket_id": "TKT-900002",
+  "customer_name": "Dilani Silva",
+  "phone": "0790005678",
+  "nic": "859991234V",
+  "address": "No 45, Sample Road",
+  "email": "dilani@example.com",
+  "region": "Galle",
+  "features": {
+    "signal_margin_db": 5.1,
+    "loss_of_signal_alarm": 1,
+    "modem_online": 0,
+    "packet_loss_pct": 1.2,
+    "sync_drops_7d": 1,
+    "repeat_calls_30d": 0,
+    "neighbours_affected_pct": 72.0,
+    "remote_reset_done": 0,
+    "access_tech": "fibre"
+  },
+  "notes": "Customer Dilani reports no internet since this morning. She says the houses next door are also down. No damage seen."
+}

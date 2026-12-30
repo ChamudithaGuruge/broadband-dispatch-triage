@@ -1,0 +1,20 @@
+digraph G {
+  rankdir=LR; nodesep=0.28; ranksep=0.45; bgcolor="white"; fontname="Helvetica"; fontsize=15;
+  node [shape=box, style="rounded,filled", fillcolor="white", color="#475569", fontname="Helvetica", fontsize=12, margin="0.14,0.09"];
+  edge [color="#475569", fontname="Helvetica", fontsize=11, arrowsize=0.7];
+  subgraph cluster_c { label="3  Use: app/"; style="rounded,filled"; color="#cbd5e1"; fillcolor="#fff7ed"; labeljust=l;
+    agent [label="Fault desk\nagent"]; app [label="Triage app"]; ep [label="Serving endpoint\nclassifier", fillcolor="#dbeafe"];
+    red [label="Redact PII\nlocally"]; g1 [label="Guard model\nscreens input", fillcolor="#dbeafe"]; fm [label="Llama 3.3 70B\nwrites the note", fillcolor="#dbeafe"]; val [label="Validate\nformat, facts, PII"];
+    g2 [label="Guard model\nscreens output", fillcolor="#dbeafe"]; out [label="Decision +\nhandover note", fillcolor="#dcfce7"]; tmpl [label="Template note, or manual review\nif the classifier is down", fillcolor="#fee2e2"];
+    agent -> app; app -> ep [label="token", dir=both]; app -> red [label="decision"]; red -> g1 -> fm -> val -> g2 -> out;
+    ep -> tmpl [style=dashed, label="unavailable"]; g1 -> tmpl [style=dashed]; fm -> tmpl [style=dashed]; val -> tmpl [style=dashed]; g2 -> tmpl [style=dashed, label="any failure"]; tmpl -> out; }
+  subgraph cluster_b { label="2  Approve and deploy: deploy-model.yml"; style="rounded,filled"; color="#cbd5e1"; fillcolor="#f0fdf4"; labeljust=l;
+    pend [label="Unity Catalog registry\npending version", fillcolor="#dcfce7"]; human [label="Person approves\nwith a reason"]; dep [label="GitHub Actions\napproved versions only"];
+    ep2 [label="Serving endpoint\nupdated", fillcolor="#dbeafe"]; smoke [label="Smoke test and\nversion check"];
+    pend -> human -> dep -> ep2 -> smoke; smoke -> ep2 [label="restore old version\non failure", style=dashed, constraint=false]; }
+  subgraph cluster_a { label="1  Train and register: ml-pipeline.yml starts a Databricks job"; style="rounded,filled"; color="#cbd5e1"; fillcolor="#eff6ff"; labeljust=l;
+    gha [label="GitHub Actions\nunit tests, gate test"]; prep [label="Prepare\ndrops PII, splits"]; train [label="Train\nMLflow"]; eval [label="Evaluate\nheld-out test set"];
+    gate [label="Release gate", shape=diamond, margin="0.02,0.02"]; fail [label="Blocked\nnothing registered", fillcolor="#fee2e2"];
+    reg [label="Unity Catalog registry\nnew version, pending", fillcolor="#dcfce7"];
+    gha -> prep -> train -> eval -> gate; gate -> reg [label="pass"]; gate -> fail [label="fail"]; }
+}
