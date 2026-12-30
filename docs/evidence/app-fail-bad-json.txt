@@ -1,0 +1,27 @@
+$ python -m app.cli data/samples/line_damage.json --fail bad-json
+[test] the writing model's answer is replaced by a fixed 'bad-json' answer
+triage: {"ticket_id": "TKT-900001", "decision": "field_visit", "note_source": "template", "fallback_reason": "invalid output: not valid JSON", "redacted": {}}
+{
+  "ticket_id": "TKT-900001",
+  "decision": "field_visit",
+  "ml": {
+    "field_visit_probability": 0.9732,
+    "threshold": 0.34,
+    "decision": "field_visit",
+    "model_version": "v2"
+  },
+  "note": {
+    "decision": "field_visit",
+    "likely_fault": "unclear",
+    "summary": "The model recommends a field visit. Review the line measurements before assigning a crew.",
+    "checks": [
+      "Confirm the customer is available",
+      "Test the line from the cabinet to the premises",
+      "Inspect the modem and cabling"
+    ],
+    "customer_message": "We have checked your connection and a technician visit is needed. Our team will contact you to arrange it."
+  },
+  "note_source": "template",
+  "fallback_reason": "invalid output: not valid JSON",
+  "redacted": {}
+}

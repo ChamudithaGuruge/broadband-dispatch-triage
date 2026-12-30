@@ -1,0 +1,43 @@
+$ python -m app.cli data/samples/line_damage.json --show-prompt
+triage: text sent to the foundation model:
+{
+ "decision": "field_visit",
+ "region": "Kandy",
+ "measurements": {
+  "signal_margin_db": 0.8,
+  "loss_of_signal_alarm": 1,
+  "modem_online": 0,
+  "packet_loss_pct": 13.5,
+  "sync_drops_7d": 9,
+  "repeat_calls_30d": 2,
+  "neighbours_affected_pct": 3.0,
+  "remote_reset_done": 1,
+  "access_tech": "fibre"
+ },
+ "agent_notes": "[CUSTOMER_NAME] says the internet went off after a tree branch fell on the cable outside [ADDRESS]. Red light is on. Call him on [PHONE] or email [EMAIL]. NIC [NIC] checked. Remote reset did not help."
+}
+triage: {"ticket_id": "TKT-900001", "decision": "field_visit", "note_source": "template", "fallback_reason": "invalid output: not valid JSON", "redacted": {}}
+{
+  "ticket_id": "TKT-900001",
+  "decision": "field_visit",
+  "ml": {
+    "field_visit_probability": 0.9732,
+    "threshold": 0.34,
+    "decision": "field_visit",
+    "model_version": "v2"
+  },
+  "note": {
+    "decision": "field_visit",
+    "likely_fault": "unclear",
+    "summary": "The model recommends a field visit. Review the line measurements before assigning a crew.",
+    "checks": [
+      "Confirm the customer is available",
+      "Test the line from the cabinet to the premises",
+      "Inspect the modem and cabling"
+    ],
+    "customer_message": "We have checked your connection and a technician visit is needed. Our team will contact you to arrange it."
+  },
+  "note_source": "template",
+  "fallback_reason": "invalid output: not valid JSON",
+  "redacted": {}
+}

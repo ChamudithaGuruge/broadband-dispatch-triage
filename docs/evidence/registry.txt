@@ -1,0 +1,3 @@
+$ python -m deploy.approve --list
+v2  approved  commit 5f03f9e761b9  Same results as v1, as expected from the same data and code. Approved so that a rollback between two versions can be tested.
+v1  approved  commit 5f03f9e761b9  Recall 0.89 is above the 0.85 limit, precision is 0.95, and no region falls below 0.88. Missed visits are still about 11%, so this needs monitoring.

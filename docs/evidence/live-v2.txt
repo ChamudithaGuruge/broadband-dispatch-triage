@@ -1,0 +1,4 @@
+$ python -m deploy.deploy --verify-only
+smoke test ok: damaged line -> field_visit (0.9802) from v2
+smoke test ok: area outage -> remote_fix (0.0282) from v2
+live: workspace.dispatch.field_visit_classifier version 2

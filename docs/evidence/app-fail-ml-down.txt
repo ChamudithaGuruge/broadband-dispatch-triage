@@ -1,0 +1,21 @@
+$ python -m app.cli data/samples/line_damage.json --fail ml-down
+triage: {"ticket_id": "TKT-900001", "decision": "manual_review", "note_source": "template", "fallback_reason": "ML endpoint unavailable: NotFound", "redacted": {}}
+{
+  "ticket_id": "TKT-900001",
+  "decision": "manual_review",
+  "ml": null,
+  "note": {
+    "decision": "manual_review",
+    "likely_fault": "unclear",
+    "summary": "No model decision is available. A fault desk agent must decide on this ticket.",
+    "checks": [
+      "Check for an outage in the area",
+      "Run a remote line test",
+      "Decide whether a field visit is needed"
+    ],
+    "customer_message": "We have received your fault report. Our team is reviewing it and will contact you."
+  },
+  "note_source": "template",
+  "fallback_reason": "ML endpoint unavailable: NotFound",
+  "redacted": {}
+}

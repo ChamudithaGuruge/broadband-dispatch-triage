@@ -1,0 +1,26 @@
+$ python -m app.cli data/samples/area_outage.json
+triage: {"ticket_id": "TKT-900002", "decision": "remote_fix", "note_source": "template", "fallback_reason": "invalid output: not valid JSON", "redacted": {}}
+{
+  "ticket_id": "TKT-900002",
+  "decision": "remote_fix",
+  "ml": {
+    "field_visit_probability": 0.0271,
+    "threshold": 0.34,
+    "decision": "remote_fix",
+    "model_version": "v2"
+  },
+  "note": {
+    "decision": "remote_fix",
+    "likely_fault": "unclear",
+    "summary": "The model does not recommend a field visit. Continue with remote diagnosis.",
+    "checks": [
+      "Check for an outage in the area",
+      "Run a remote line test",
+      "Repeat the remote reset if it is safe to do so"
+    ],
+    "customer_message": "We are working on your connection fault remotely and will update you as soon as we know more."
+  },
+  "note_source": "template",
+  "fallback_reason": "invalid output: not valid JSON",
+  "redacted": {}
+}

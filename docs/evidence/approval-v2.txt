@@ -1,0 +1,9 @@
+$ python -m deploy.approve --version 2 --decision approved --reason Same results as v1, as expected from the same data and code. Approved so that a rollback between two versions can be tested.
+ok   test_rows              1200.000  required >= 500
+ok   recall                 0.894  required >= 0.85
+ok   precision              0.945  required >= 0.6
+ok   roc_auc                0.948  required >= 0.85
+ok   brier                  0.044  required <= 0.15
+ok   cost_saving_vs_rule    0.682  required >= 0.1
+ok   worst_region_recall    0.887  required >= 0.75
+v2 is now approved, recorded against <user>
